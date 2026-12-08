@@ -1,0 +1,18 @@
+[package]
+name = "swarmclock-keys"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# the house's iroh, as every crate of the house names it (its own TLS by ring stays for its relay server and DNS; the endpoint takes `provider()`)
+iroh = { version = "1.3", default-features = false, features = ["tls-ring"] }
+# rustls's aws-lc-rs provider: the only provider of rustls 0.23 that carries ML-KEM (ring has none)
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std"] }
+# the handshake's own data, where the agreed group is read (noq-proto 1.3 crypto/rustls.rs HandshakeData)
+noq-proto = { version = "1.3", default-features = false, features = ["rustls"] }
+serde_json = "1"
+
+[dev-dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "aws_lc_rs", "std"] }

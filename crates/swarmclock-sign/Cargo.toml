@@ -1,0 +1,21 @@
+[package]
+name = "swarmclock-sign"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# the one library of the house that carries ML-DSA: already in the tree for ML-KEM since the Nov 13 lanes (swarmclock-keys, through rustls)
+aws-lc-rs = "1.19"
+# the Nest speaks JSON: an entry is read and written as a value (nest.rs)
+# float_roundtrip: a number read from the chain is the double JavaScript read
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# a number printed as JavaScript prints it (the Nest's canonical text is JSON.stringify's): the crate harmony-nest's chain.rs prints with
+ryu-js = "1"
+
+
+[dev-dependencies]
+# THE IPHONE IS THE KEY THAT BRINGS HIM BACK (Nov 21 2026): tests/the_iphone_reads_the_same_law.rs holds the module the iPhone runs
+# (harmony-yes/harmony-yes.wasm) to this crate's law, under the fold's interpreter (the version harmony-fold pins)
+wasmi = { version = "=1.1.0", default-features = false, features = ["std"] }

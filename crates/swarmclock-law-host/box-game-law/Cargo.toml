@@ -1,0 +1,23 @@
+[package]
+name = "box-game-law"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny law written for the host's proof: the golden manifest's invented box-game. Invented rows in, boxes moving out. The same source is the native law and, built for wasm32-unknown-unknown, the module the host runs."
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+swarmclock-contract = { path = "../../swarmclock-contract" }
+# the law brings its own maths (law/0.1): the same pure-Rust libm natively and in the module
+libm = "=0.2.16"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false

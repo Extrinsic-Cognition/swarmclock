@@ -1,0 +1,24 @@
+[package]
+name = "swarmclock-law-host"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+swarmclock-contract = { path = "../swarmclock-contract" }
+# no `wat` (not in the registry, and a host reads bytes, never text)
+wasmi = { version = "=1.1.0", default-features = false, features = ["std"] }
+# wasmi's own validator, asked first with law/0.1's features alone, so a refused feature is refused by name
+wasmparser = { version = "=0.239.0", default-features = false, features = ["std", "validate", "features", "simd"] }
+
+[dev-dependencies]
+# the tiny law written for the proof, natively (the same source is built for wasm32 by the tests)
+box-game-law = { path = "box-game-law" }
+wasmparser = { version = "=0.239.0", default-features = false, features = ["std", "validate", "features", "simd"] }
+
+[profile.release]
+debug = false

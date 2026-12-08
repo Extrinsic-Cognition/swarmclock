@@ -1,0 +1,11 @@
+[package]
+name = "swarmclock-membrane"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# the Nest speaks JSON: an entry's payload is read as a value (nest.rs), and the hand reads one entry on stdin
+serde_json = "1"
+

@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust crate tests
+        run: |
+          cargo test --manifest-path crates/swarmclock/Cargo.toml
+          cargo test --manifest-path crates/swarmclock-sign/Cargo.toml
+          cargo test --manifest-path crates/swarmclock-keys/Cargo.toml
+          cargo test --manifest-path crates/swarmclock-membrane/Cargo.toml
+          cargo test --manifest-path crates/swarmclock-law-host/Cargo.toml
+          cargo test --manifest-path crates/swarmclock-contract/Cargo.toml
+          cargo test --manifest-path sidecar/Cargo.toml
+      - name: Run book tests
+        run: |
+          python3 tools/swarmclock_book_test.py
+          (cd book/node && node --test book.test.mjs)

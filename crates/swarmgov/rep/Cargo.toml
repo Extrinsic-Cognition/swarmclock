@@ -1,0 +1,20 @@
+[package]
+name = "swarmgov-rep"
+version = "0.1.0"
+edition = "2021"
+description = "GLOBAL PSEUDONYMOUS REPUTATION & SWARM-TOKEN SWQoS: pure deterministic fold of Solana economic gravity, BuilderRep vs. ReviewerRep (Swarmbook's PR vs. review split), cosigned walk citations, epoch half-life decay, slop.cash debits, and Solana-style stake-weighted QoS (80% time-locked staked/reputed with delegation & red-lane decay, 20% unstaked newcomer on-ramp)."
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "swarmgov-rep"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+overflow-checks = true
+strip = true
