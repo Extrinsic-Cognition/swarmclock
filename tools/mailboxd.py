@@ -9,7 +9,7 @@ envelopes on the rail, and dispatches on payload.schema:
     ec.swarmclock.mailbox.drain.v1  {}            (recipient = envelope sender)
     ec.swarmclock.mailbox.ack.v1    {ids: [...]}  (delete delivered items)
 
-The blob is ciphertext sealed to the recipient's Ed25519 key (chat_crypto
+The blob is ciphertext sealed to the recipient's Ed25519 key (chat_crypto; classical: external ec-claw-sdk mailbox-v0
 op=seal_to) — this daemon can never read a message and never tries. Identity
 is fail-closed: put/drain/ack are only honored from pubkeys allowlisted in
 <home>/swarm.json, and a drain only ever returns items addressed to the
@@ -89,7 +89,7 @@ def receipt(kind, **detail):
                             'kind': kind, **detail}) + '\n')
 
 
-# ── E.1 signing profile (canonical JSON → BLAKE3 → Ed25519) ──────────────
+# ── E.1 signing profile (canonical JSON → BLAKE3 → Ed25519; classical: external ec-claw-sdk E.1 profile) ──────────────
 def canonical_json(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()
 

@@ -1,0 +1,27 @@
+when:
+  - event: ["push", "pull_request"]
+    branch: ["main"]
+
+dependencies:
+  nixpkgs:
+    - rustc
+    - cargo
+    - nodejs_22
+    - python311
+    - cmake
+    - pkg-config
+
+steps:
+  - name: Run Rust crate tests
+    command: |
+      cargo test --manifest-path crates/swarmclock/Cargo.toml
+      cargo test --manifest-path crates/swarmclock-sign/Cargo.toml
+      cargo test --manifest-path crates/swarmclock-keys/Cargo.toml
+      cargo test --manifest-path crates/swarmclock-membrane/Cargo.toml
+      cargo test --manifest-path crates/swarmclock-law-host/Cargo.toml
+      cargo test --manifest-path crates/swarmclock-contract/Cargo.toml
+      cargo test --manifest-path sidecar/Cargo.toml
+  - name: Run book tests
+    command: |
+      python3 tools/swarmclock_book_test.py
+      (cd book/node && node --test book.test.mjs)

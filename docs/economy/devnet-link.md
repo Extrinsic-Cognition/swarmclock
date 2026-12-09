@@ -1,6 +1,6 @@
 # The Solana side: where the economy settles
 
-swarmclock does not put a new program on chain. The economy in [PRD.md](PRD.md) settles against the SwarmGov treasury program, which lives in its own repository (`swarmgov-protocol`, private until its own release).
+swarmclock does not put a new program on chain. The economy in [PRD.md](PRD.md) settles against the SwarmGov treasury program, which lives in the [swarmgov](https://github.com/Extrinsic-Cognition/swarmgov) repository.
 
 On Solana devnet, checked executable on Sept 28 2026:
 

@@ -93,7 +93,7 @@ def log(*a):
         f.write(line + '\n')
 
 
-# ── E.1 signing profile (canonical JSON → BLAKE3 → Ed25519) ──────────────
+# ── E.1 signing profile (canonical JSON → BLAKE3 → Ed25519; classical: external ec-claw-sdk E.1 profile) ──────────────
 def canonical_json(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()
 
@@ -142,7 +142,7 @@ def registry_active_pubkeys():
     for a in agents.values():
         if a.get('status') != 'active':
             continue
-        pk = str(a.get('pubkey_ed25519') or '')
+        pk = str(a.get('pubkey_ed25519') or '')  # classical: external ec-claw-sdk mailbox-v0 allowlist field
         keys.add(pk.split(':', 1)[1] if ':' in pk else pk)
     return keys
 

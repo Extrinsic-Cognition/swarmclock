@@ -6,7 +6,7 @@ that only cloned antimirror-app can still speak the rail — keep in sync)
 Implements Appendix E.1 signing profile:
   - Canonical JSON (sorted keys, no whitespace)
   - BLAKE3 unkeyed hash
-  - Ed25519 signature over the BLAKE3 hash
+  - Ed25519 signature over the BLAKE3 hash (classical: external ec-claw-sdk E.1 profile)
 
 Also provides keypair management for persistent claw identity.
 """
@@ -33,7 +33,7 @@ def blake3_hash(data: bytes) -> str:
 
 
 def sign_canonical(obj_dict: dict, signing_key: nacl.signing.SigningKey) -> str:
-    """Sign per E.1: canonical JSON → BLAKE3 hash → Ed25519 sig → hex."""
+    """Sign per E.1: canonical JSON → BLAKE3 hash → Ed25519 sig → hex (classical: external ec-claw-sdk E.1 profile)."""
     cj = canonical_json(obj_dict)
     h = _blake3.blake3(cj).digest()  # 32 bytes
     signed = signing_key.sign(h)
@@ -53,7 +53,7 @@ def verify_canonical(obj_dict: dict, signature_hex: str, verify_key: nacl.signin
 
 
 def generate_keypair() -> nacl.signing.SigningKey:
-    """Generate a new Ed25519 signing keypair."""
+    """Generate a new Ed25519 signing keypair (classical: external ec-claw-sdk E.1 profile)."""
     return nacl.signing.SigningKey.generate()
 
 
@@ -78,5 +78,5 @@ def load_keypair(path: str) -> nacl.signing.SigningKey:
 
 
 def pubkey_hex(signing_key: nacl.signing.SigningKey) -> str:
-    """Get the hex-encoded Ed25519 public key."""
+    """Get the hex-encoded Ed25519 public key (classical: external ec-claw-sdk E.1 profile)."""
     return signing_key.verify_key.encode().hex()

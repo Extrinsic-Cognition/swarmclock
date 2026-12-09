@@ -20,19 +20,25 @@
 //!     `swarmgov_treasury::ix::bls::attest_bls` instruction with automatic Solana v0 + ALT packing
 //!     and SwarmClock checkpoint proposal sealing.
 
+#[cfg(feature = "swarmgov-bridge")]
 pub mod aggregator;
 pub mod agora_word;
+#[cfg(feature = "swarmgov-bridge")]
 pub mod bft;
 pub mod book;
 pub mod causal;
 pub mod claws;
+#[cfg(feature = "swarmgov-bridge")]
 pub mod driver;
 pub mod envelope;
 pub mod epoch_keys;
+#[cfg(feature = "swarmgov-bridge")]
 pub mod lineage;
 pub mod membrane;
 pub mod poh;
+#[cfg(feature = "swarmgov-bridge")]
 pub mod pq_stark;
+#[cfg(feature = "swarmgov-bridge")]
 pub mod votes;
 pub mod winternitz;
 pub mod wire;

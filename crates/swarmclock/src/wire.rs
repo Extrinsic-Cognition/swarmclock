@@ -75,6 +75,7 @@ pub struct BftVoteResponse {
     pub auth_path: Vec<[u8; 16]>,
     pub mldsa_pk: Vec<u8>,
     pub mldsa_sig: Vec<u8>,
+    #[cfg(feature = "swarmgov-bridge")]
     #[serde(default)]
     pub stark_pub_sig: Option<crate::pq_stark::PqStarkPubSig>,
 }
@@ -247,6 +248,7 @@ impl ProtocolHandler for BftHandler {
                         auth_path: vec![],
                         mldsa_pk: vec![],
                         mldsa_sig: vec![],
+                        #[cfg(feature = "swarmgov-bridge")]
                         stark_pub_sig: None,
                     })
             }
@@ -261,6 +263,7 @@ impl ProtocolHandler for BftHandler {
                 auth_path: vec![],
                 mldsa_pk: vec![],
                 mldsa_sig: vec![],
+                #[cfg(feature = "swarmgov-bridge")]
                 stark_pub_sig: None,
             },
         };
@@ -671,6 +674,7 @@ mod tests {
         node_b.shutdown().await.unwrap();
     }
 
+    #[cfg(feature = "swarmgov-bridge")]
     #[tokio::test]
     async fn live_iroh_ml_kem_1024_bft_vote_exchange_signs_without_shared_keys_and_refuses_forks() {
         use swarmgov_client::pq::{verify_pq_vote_host, PqKeyTree};

@@ -12,9 +12,12 @@
 use crate::poh::{sha256_bytes, sha256_parts, Checkpoint, Hash32};
 use swarmclock_membrane::lattice::{Compartments, Conf, Integ, Labels};
 use swarmclock_sign::{key_name, verify as pq_verify, Signer, PUBLIC_KEY_LEN, SIGNATURE_LEN};
+#[cfg(feature = "swarmgov-bridge")]
 use swarmgov_client::bls::{self, BlsKeypair};
+#[cfg(feature = "swarmgov-bridge")]
 use swarmgov_treasury::bls::{G1_LEN, G2_LEN};
 use serde::{Deserialize, Serialize};
+#[cfg(feature = "swarmgov-bridge")]
 use solana_pubkey::Pubkey;
 
 pub const SWARMCLOCK_ENVELOPE_VERSION: u16 = 2;
@@ -200,6 +203,7 @@ impl Envelope {
 /// Cryptographic binding between a member's ML-DSA-87 house key, Solana holder address,
 /// optional Winternitz SHA-256 post-quantum root (for curve-free on-chain Solana verification),
 /// and optional BLS G2 key (for Swarmgov `register_bls_key` / `attest_bls` 1-sig settlement).
+#[cfg(feature = "swarmgov-bridge")]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MemberCredential {
     pub unit: u64,
@@ -213,6 +217,7 @@ pub struct MemberCredential {
     pub pq_binding_sig: Vec<u8>,
 }
 
+#[cfg(feature = "swarmgov-bridge")]
 impl MemberCredential {
     /// Issue a dual ML-DSA-87 + Solana BLS credential (for `SolanaBlsSettlement`).
     pub fn issue(
@@ -377,15 +382,18 @@ mod tests {
     #[test]
     fn pq_envelope_and_member_credential_roundtrip_and_tamper_rejection() {
         let pq = Signer::from_seed(&[0x11; 32]).unwrap();
-        let bls_kp = BlsKeypair::from_seed(&[0x22; 32]);
-        let holder = Pubkey::new_from_array([0x33; 32]);
+        #[cfg(feature = "swarmgov-bridge")]
+        {
+            let bls_kp = BlsKeypair::from_seed(&[0x22; 32]);
+            let holder = Pubkey::new_from_array([0x33; 32]);
 
-        let cred = MemberCredential::issue(1, holder, &pq, &bls_kp).unwrap();
-        cred.verify().unwrap();
+            let cred = MemberCredential::issue(1, holder, &pq, &bls_kp).unwrap();
+            cred.verify().unwrap();
 
-        let mut bad_cred = cred.clone();
-        bad_cred.unit = 2;
-        assert!(bad_cred.verify().is_err());
+            let mut bad_cred = cred.clone();
+            bad_cred.unit = 2;
+            assert!(bad_cred.verify().is_err());
+        }
 
         let mut clock = PohClock::from_genesis("env-test");
         clock.advance_steps(42);
